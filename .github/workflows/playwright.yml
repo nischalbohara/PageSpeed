@@ -5,15 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
-  schedule:
-    # Nightly trip-wire: catches regressions even without a PR/commit.
-    - cron: '0 2 * * *'
   workflow_dispatch:
-
-# Cancel superseded runs for the same branch/commit.
-concurrency:
-  group: playwright-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   test:
