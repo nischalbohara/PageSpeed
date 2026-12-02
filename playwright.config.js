@@ -5,7 +5,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
-  workers: 5,
+  workers: 4,
   retries: 3,
   timeout: 30_000, // per-suite timeouts are set inside each spec
   reporter: [

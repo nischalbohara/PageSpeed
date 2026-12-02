@@ -130,8 +130,11 @@ For every entry in `fixtures/urls.js`:
 2. Paste the target URL into the input and press Enter.
 3. Wait for **both** Lighthouse reports (mobile + desktop) to finish — up to 4 minutes;
    bails out early if the page shows an error message.
-4. Read scores (performance, accessibility, best practices, SEO) and Core Web Vitals
-   (FCP, LCP, TBT, CLS, Speed Index) for both devices from the in-page Lighthouse JSON.
+4. Read category scores (performance, accessibility, best practices, SEO) from the
+   in-page Lighthouse JSON, and Core Web Vitals (FCP, LCP, INP, CLS, TTFB) for both
+   devices from the **"Discover what your real users are experiencing"** field-data
+   section (Chrome UX Report, latest 28-day period) — not the "Diagnose performance
+   issues" lab section.
 5. Switch to the **Mobile** tab → full-page screenshot → upload to Cloudinary → keep the URL.
 6. Repeat for the **Desktop** tab.
 7. Append one row to `reports/pagespeed-ui.csv`.
@@ -165,14 +168,15 @@ The same two PNGs are uploaded to the Cloudinary folder `FoundEnergyPages-test`;
 
 ### `reports/pagespeed-ui.csv`
 
-| Column group | Columns                                                                                                                                                                        |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Identity     | `Page`, `URL`                                                                                                                                                                  |
-| Desktop      | `Performance`, `Accessibility`, `Best Practices`, `SEO`, `First Contentful Paint`, `Largest Contentful Paint`, `Total Blocking Time`, `Cumulative Layout Shift`, `Speed Index` |
-| Mobile       | same 9 columns with a `Mobile` prefix                                                                                                                                          |
-| Media        | `Mobile Screenshot`, `Desktop Screenshot` (Cloudinary URLs)                                                                                                                    |
+| Column group | Columns                                                                                                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity     | `Page`, `URL`                                                                                                                                                                               |
+| Desktop      | `Performance`, `Accessibility`, `Best Practices`, `SEO`, `First Contentful Paint`, `Largest Contentful Paint`, `Interaction to Next Paint`, `Cumulative Layout Shift`, `Time to First Byte` |
+| Mobile       | same 9 columns with a `Mobile` prefix                                                                                                                                                       |
+| Media        | `Mobile Screenshot`, `Desktop Screenshot` (Cloudinary URLs)                                                                                                                                 |
 
-Scores are `0–100` integers; metrics are display strings (e.g. `0.8 s`, `1,750 ms`).
+Scores are `0–100` integers; metrics are field-data display strings (e.g. `0.8 s`,
+`87 ms`, `0.12`) taken from the latest 28-day Core Web Vitals section.
 
 ### `reports/pagespeed-api.csv`
 

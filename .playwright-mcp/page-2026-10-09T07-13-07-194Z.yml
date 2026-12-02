@@ -1,0 +1,429 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - link "PageSpeed Insights logo PageSpeed Insights" [ref=e3] [cursor=pointer]:
+      - /url: ./
+      - img "PageSpeed Insights logo" [ref=e4]
+      - generic [ref=e5]: PageSpeed Insights
+    - generic [ref=e6]:
+      - button "Copy Link" [ref=e8]
+      - generic [ref=e16]:
+        - generic [aria-hidden] [ref=e18]: Docs
+        - link "Docs" [ref=e19] [cursor=pointer]:
+          - /url: https://developers.google.com/speed/docs/insights/v5/about
+  - generic [ref=e26]:
+    - generic [ref=e27]: Report from Oct 9, 2026, 12:54:58 PM
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - textbox [active] [ref=e31]:
+          - /placeholder: Enter a web page URL
+          - text: https://nrchealth.com/
+        - paragraph [aria-hidden] [ref=e33]: Enter a valid URL
+      - button "Analyze" [ref=e35]
+    - generic [ref=e41]:
+      - tablist [ref=e42]:
+        - generic [ref=e45]:
+          - tab "Mobile" [selected] [ref=e46] [cursor=pointer]:
+            - generic:
+              - generic [aria-hidden]: smartphone
+              - generic: Mobile
+          - tab "Desktop" [ref=e48] [cursor=pointer]:
+            - generic:
+              - generic [aria-hidden]: computer
+              - generic: Desktop
+      - tabpanel "Mobile" [ref=e50]:
+        - generic [ref=e52]:
+          - generic [ref=e53]:
+            - generic [ref=e55]:
+              - generic [ref=e56]: Discover what your real users are experiencing
+              - generic [ref=e58]:
+                - button "This URL" [ref=e59] [cursor=pointer]
+                - button "Origin" [ref=e60] [cursor=pointer]
+            - generic [ref=e64]:
+              - generic [ref=e67]:
+                - text: "Core Web Vitals Assessment:"
+                - generic [ref=e68]: Failed
+                - button "button" [ref=e70] [cursor=pointer]
+              - generic [ref=e74]:
+                - checkbox "Toggle the display of histogram breakdowns" [ref=e75] [cursor=pointer]
+                - generic [ref=e76]: Expand view
+                - generic [ref=e78]:
+                  - generic [ref=e79]:
+                    - link "Largest Contentful Paint (LCP)" [ref=e82] [cursor=pointer]:
+                      - /url: https://web.dev/lcp/
+                    - generic [ref=e83]: 1.4 s
+                  - generic [ref=e93]:
+                    - link "Interaction to Next Paint (INP)" [ref=e96] [cursor=pointer]:
+                      - /url: https://web.dev/inp/
+                    - generic [ref=e97]: 87 ms
+                  - generic [ref=e106]:
+                    - link "Cumulative Layout Shift (CLS)" [ref=e109] [cursor=pointer]:
+                      - /url: https://web.dev/cls/
+                    - generic [ref=e110]: "0.12"
+                  - generic [ref=e121]: Other Notable Metrics
+                  - generic [ref=e122]:
+                    - link "First Contentful Paint (FCP)" [ref=e125] [cursor=pointer]:
+                      - /url: https://web.dev/fcp/
+                    - generic [ref=e126]: 0.7 s
+                  - generic [ref=e136]:
+                    - link "Time to First Byte (TTFB)" [ref=e139] [cursor=pointer]:
+                      - /url: https://web.dev/ttfb/
+                    - generic [ref=e143]: 0.5 s
+              - generic [ref=e153]:
+                - generic [ref=e154]:
+                  - text: Latest 28-day period
+                  - button "button" [ref=e160] [cursor=pointer]
+                  - text: (
+                  - link "history" [ref=e164] [cursor=pointer]:
+                    - /url: https://cruxvis.withgoogle.com/#/?view=cwvsummary&url=https%3A%2F%2Fnrchealth.com%2F&identifier=url&device=PHONE
+                  - text: )
+                - generic [ref=e165]: Various mobile devices
+                - generic [ref=e169]:
+                  - text: Many samples (
+                  - link "Chrome UX Report" [ref=e171] [cursor=pointer]:
+                    - /url: https://developer.chrome.com/docs/crux
+                  - text: )
+                - generic [ref=e172]: Full visit durations
+                - generic [ref=e181]: Various network connections
+                - generic [ref=e185]: All Chrome versions
+          - generic [ref=e187]:
+            - generic [ref=e188]: Diagnose performance issues
+            - article [ref=e194]:
+              - generic [ref=e195]:
+                - generic [ref=e200]:
+                  - link "95 Performance" [ref=e201] [cursor=pointer]:
+                    - /url: "#performance"
+                    - generic [ref=e206]: "95"
+                    - generic [ref=e207]: Performance
+                  - link "93 Accessibility" [ref=e208] [cursor=pointer]:
+                    - /url: "#accessibility"
+                    - generic [ref=e213]: "93"
+                    - generic [ref=e214]: Accessibility
+                  - link "96 Best Practices" [ref=e215] [cursor=pointer]:
+                    - /url: "#best-practices"
+                    - generic [ref=e220]: "96"
+                    - generic [ref=e221]: Best Practices
+                  - link "40 SEO" [ref=e222] [cursor=pointer]:
+                    - /url: "#seo"
+                    - generic [ref=e227]: "40"
+                    - generic [ref=e228]: SEO
+                  - link "2/2 Agentic Browsing" [ref=e229] [cursor=pointer]:
+                    - /url: "#agentic-browsing"
+                    - generic [ref=e230]: 2/2
+                    - generic [ref=e234]: Agentic Browsing
+                - generic [ref=e236]:
+                  - generic [ref=e238]:
+                    - generic [ref=e239]:
+                      - generic [ref=e240]:
+                        - img [ref=e244]:
+                          - generic [ref=e245]: "95"
+                          - generic [ref=e250]:
+                            - generic:
+                              - generic: FCP
+                              - generic: "+10"
+                            - generic:
+                              - generic: LCP
+                              - generic: "+23"
+                            - generic:
+                              - generic: TBT
+                              - generic: "+28"
+                            - generic:
+                              - generic: CLS
+                              - generic: "+25"
+                            - generic:
+                              - generic: SI
+                              - generic: "+10"
+                          - generic [ref=e252]: Performance
+                        - generic [ref=e254]:
+                          - generic [ref=e255]:
+                            - text: Values are estimated and may vary. The
+                            - link "performance score is calculated" [ref=e256] [cursor=pointer]:
+                              - /url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/?utm_source=lighthouse&utm_medium=lr
+                            - text: directly from these metrics.
+                          - link "See calculator." [ref=e257] [cursor=pointer]:
+                            - /url: https://googlechrome.github.io/lighthouse/scorecalc/#FCP=763&LCP=2437&TBT=176&CLS=0&SI=1259&TTI=2592&device=mobile&version=13.5.0
+                        - generic [ref=e259]:
+                          - generic [ref=e260]: 0–49
+                          - generic [ref=e261]: 50–89
+                          - generic [ref=e262]: 90–100
+                      - img "Final Screenshot" [ref=e265]
+                    - generic [ref=e266]:
+                      - checkbox "Toggle the display of metric descriptions" [ref=e267]
+                      - generic [ref=e268]:
+                        - generic [ref=e269]: Metrics
+                        - generic [ref=e270] [cursor=pointer]: Expand view
+                      - generic [ref=e271]:
+                        - generic [ref=e273]:
+                          - generic [ref=e275]: First Contentful Paint
+                          - generic [ref=e276]: 0.8 s
+                        - generic [ref=e278]:
+                          - generic [ref=e280]: Largest Contentful Paint
+                          - generic [ref=e281]: 2.4 s
+                        - generic [ref=e283]:
+                          - generic [ref=e285]: Total Blocking Time
+                          - generic [ref=e286]: 180 ms
+                        - generic [ref=e288]:
+                          - generic [ref=e290]: Cumulative Layout Shift
+                          - generic [ref=e291]: "0"
+                        - generic [ref=e293]:
+                          - generic [ref=e295]: Speed Index
+                          - generic [ref=e296]: 1.3 s
+                      - list [ref=e297]:
+                        - listitem [ref=e298]: Captured at Oct 9, 2026, 12:55 PM GMT+5:45
+                        - listitem [ref=e299]: Emulated Moto G Power with Lighthouse 13.5.0
+                        - listitem [ref=e300]: Single page session
+                        - listitem [ref=e301]: Initial page load
+                        - listitem [ref=e302]: Slow 4G throttling
+                        - listitem [ref=e303]: Using HeadlessChromium 153.0.8010.36 with lr
+                      - button "View Treemap" [ref=e305] [cursor=pointer]
+                    - generic [ref=e307]:
+                      - img "Screenshot" [ref=e309]
+                      - img "Screenshot" [ref=e311]
+                      - img "Screenshot" [ref=e313]
+                      - img "Screenshot" [ref=e315]
+                      - img "Screenshot" [ref=e317]
+                      - img "Screenshot" [ref=e319]
+                      - img "Screenshot" [ref=e321]
+                      - img "Screenshot" [ref=e323]
+                    - generic [ref=e324]:
+                      - generic [ref=e325]:
+                        - generic [ref=e326]: "Show audits relevant to:"
+                        - radio "All" [checked] [ref=e327]
+                        - generic [ref=e328] [cursor=pointer]: All
+                        - radio "FCP" [ref=e329]
+                        - generic "First Contentful Paint" [ref=e330] [cursor=pointer]: FCP
+                        - radio "LCP" [ref=e331]
+                        - generic "Largest Contentful Paint" [ref=e332] [cursor=pointer]: LCP
+                        - radio "TBT" [ref=e333]
+                        - generic "Total Blocking Time" [ref=e334] [cursor=pointer]: TBT
+                      - generic [ref=e335]:
+                        - generic [ref=e336]: Insights
+                        - group [ref=e338]:
+                          - generic "Use efficient cache lifetimes —Est savings of 0 KiB" [ref=e339] [cursor=pointer]:
+                            - generic [ref=e342]:
+                              - generic [ref=e343]: Use efficient cache lifetimes
+                              - text: —Est savings of 0 KiB
+                        - group [ref=e350]:
+                          - generic "LCP breakdown" [ref=e351] [cursor=pointer]
+                        - group [ref=e362]:
+                          - generic "3rd parties" [ref=e363] [cursor=pointer]
+                        - generic [ref=e373]:
+                          - text: These insights are also available in the Chrome DevTools Performance Panel -
+                          - link "record a trace" [ref=e374] [cursor=pointer]:
+                            - /url: https://developer.chrome.com/docs/devtools/performance/reference?utm_source=lighthouse&utm_medium=lr
+                          - text: to view more detailed information.
+                      - generic [ref=e375]:
+                        - generic [ref=e376]: Diagnostics
+                        - group [ref=e378]:
+                          - generic "Reduce unused JavaScript —Est savings of 20 KiB" [ref=e379] [cursor=pointer]:
+                            - generic [ref=e382]:
+                              - generic [ref=e383]: Reduce unused JavaScript
+                              - text: —Est savings of 20 KiB
+                        - group [ref=e390]:
+                          - generic "Avoid long main-thread tasks —4 long tasks found" [ref=e391] [cursor=pointer]:
+                            - generic [ref=e394]:
+                              - generic [ref=e395]: Avoid long main-thread tasks
+                              - text: —4 long tasks found
+                        - generic [ref=e401]:
+                          - text: More information about the performance of your application. These numbers don't
+                          - link "directly affect" [ref=e402] [cursor=pointer]:
+                            - /url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/?utm_source=lighthouse&utm_medium=lr
+                          - text: the Performance score.
+                      - group [ref=e404]:
+                        - generic "Passed audits (22) Show" [ref=e405] [cursor=pointer]:
+                          - generic [ref=e406]:
+                            - generic [ref=e407]: Passed audits (22)
+                            - generic [ref=e408]: Show
+                        - text: — — —
+                  - generic [ref=e410]:
+                    - generic [ref=e411]:
+                      - heading "93 Accessibility" [level=2] [ref=e412]:
+                        - generic [ref=e413]:
+                          - generic [ref=e418]: "93"
+                          - generic [ref=e419]: Accessibility
+                      - generic [ref=e421]:
+                        - text: These checks highlight opportunities to
+                        - link "improve the accessibility of your web app" [ref=e422] [cursor=pointer]:
+                          - /url: https://developer.chrome.com/docs/lighthouse/accessibility/?utm_source=lighthouse&utm_medium=lr
+                        - text: . Automatic detection can only detect a subset of issues and does not guarantee the accessibility of your web app, so
+                        - link "manual testing" [ref=e423] [cursor=pointer]:
+                          - /url: https://web.dev/articles/how-to-review?utm_source=lighthouse&utm_medium=lr
+                        - text: is also encouraged.
+                    - generic [ref=e425]:
+                      - generic [ref=e426]: Best practices
+                      - group [ref=e428]:
+                        - generic [ref=e434] [cursor=pointer]:
+                          - text: The document uses
+                          - code [ref=e435]: <meta http-equiv="refresh">
+                      - generic [ref=e441]: These items highlight common accessibility best practices.
+                    - generic [ref=e442]:
+                      - group [ref=e443]:
+                        - generic "Additional items to manually check (10) Show" [ref=e444] [cursor=pointer]:
+                          - generic [ref=e445]:
+                            - generic [ref=e446]: Additional items to manually check (10)
+                            - generic [ref=e447]: Show
+                      - generic [ref=e448]:
+                        - text: These items address areas which an automated testing tool cannot cover. Learn more in our guide on
+                        - link "conducting an accessibility review" [ref=e449] [cursor=pointer]:
+                          - /url: https://web.dev/articles/how-to-review?utm_source=lighthouse&utm_medium=lr
+                        - text: .
+                    - group [ref=e451]:
+                      - generic "Passed audits (18) Show" [ref=e452] [cursor=pointer]:
+                        - generic [ref=e453]:
+                          - generic [ref=e454]: Passed audits (18)
+                          - generic [ref=e455]: Show
+                    - group [ref=e457]:
+                      - generic "Not applicable (44) Show" [ref=e458] [cursor=pointer]:
+                        - generic [ref=e459]:
+                          - generic [ref=e460]: Not applicable (44)
+                          - generic [ref=e461]: Show
+                  - generic [ref=e463]:
+                    - heading "96 Best Practices" [level=2] [ref=e465]:
+                      - generic [ref=e466]:
+                        - generic [ref=e471]: "96"
+                        - generic [ref=e472]: Best Practices
+                    - generic [ref=e473]:
+                      - generic [ref=e474]:
+                        - generic [ref=e475]: General
+                        - group [ref=e477]:
+                          - generic "Browser errors were logged to the console" [ref=e478] [cursor=pointer]
+                      - generic [ref=e488]:
+                        - generic [ref=e489]: Trust and Safety
+                        - group [ref=e491]:
+                          - generic "Ensure CSP is effective against XSS attacks" [ref=e492] [cursor=pointer]
+                        - group [ref=e503]:
+                          - generic "Use a strong HSTS policy" [ref=e504] [cursor=pointer]
+                        - group [ref=e515]:
+                          - generic "Mitigate DOM-based XSS with Trusted Types" [ref=e516] [cursor=pointer]
+                      - generic [ref=e526]:
+                        - generic [ref=e527]: Browser Compatibility
+                        - group [ref=e529]:
+                          - generic "Baseline Features" [ref=e530] [cursor=pointer]
+                    - group [ref=e541]:
+                      - generic "Passed audits (12) Show" [ref=e542] [cursor=pointer]:
+                        - generic [ref=e543]:
+                          - generic [ref=e544]: Passed audits (12)
+                          - generic [ref=e545]: Show
+                    - group [ref=e547]:
+                      - generic "Not applicable (4) Show" [ref=e548] [cursor=pointer]:
+                        - generic [ref=e549]:
+                          - generic [ref=e550]: Not applicable (4)
+                          - generic [ref=e551]: Show
+                  - generic [ref=e553]:
+                    - generic [ref=e554]:
+                      - heading "40 SEO" [level=2] [ref=e555]:
+                        - generic [ref=e556]:
+                          - generic [ref=e561]: "40"
+                          - generic [ref=e562]: SEO
+                      - generic [ref=e564]:
+                        - text: These checks ensure that your page is following basic search engine optimization advice. There are many additional factors Lighthouse does not score here that may affect your search ranking, including performance on
+                        - link "Core Web Vitals" [ref=e565] [cursor=pointer]:
+                          - /url: https://web.dev/explore/vitals?utm_source=lighthouse&utm_medium=lr
+                        - text: .
+                        - link "Learn more about Google Search Essentials" [ref=e566] [cursor=pointer]:
+                          - /url: https://support.google.com/webmasters/answer/35769
+                        - text: .
+                    - generic [ref=e567]:
+                      - generic [ref=e568]:
+                        - generic [ref=e569]: Crawling and Indexing
+                        - group [ref=e571]:
+                          - generic "Page is blocked from indexing" [ref=e572] [cursor=pointer]
+                        - group [ref=e583]:
+                          - generic "Page has unsuccessful HTTP status code —403" [ref=e584] [cursor=pointer]:
+                            - generic [ref=e587]:
+                              - generic [ref=e588]: Page has unsuccessful HTTP status code
+                              - text: —403
+                        - generic [ref=e594]: To appear in search results, crawlers need access to your app.
+                      - generic [ref=e595]:
+                        - generic [ref=e596]: Content Best Practices
+                        - group [ref=e598]:
+                          - generic "Document does not have a meta description" [ref=e599] [cursor=pointer]
+                        - generic [ref=e609]: Format your HTML in a way that enables crawlers to better understand your app’s content.
+                    - generic [ref=e610]:
+                      - group [ref=e611]:
+                        - generic "Additional items to manually check (1) Show" [ref=e612] [cursor=pointer]:
+                          - generic [ref=e613]:
+                            - generic [ref=e614]: Additional items to manually check (1)
+                            - generic [ref=e615]: Show
+                      - generic [ref=e616]: Run these additional validators on your site to check additional SEO best practices.
+                    - group [ref=e618]:
+                      - generic "Passed audits (4) Show" [ref=e619] [cursor=pointer]:
+                        - generic [ref=e620]:
+                          - generic [ref=e621]: Passed audits (4)
+                          - generic [ref=e622]: Show
+                    - group [ref=e624]:
+                      - generic "Not applicable (3) Show" [ref=e625] [cursor=pointer]:
+                        - generic [ref=e626]:
+                          - generic [ref=e627]: Not applicable (3)
+                          - generic [ref=e628]: Show
+                  - generic [ref=e630]:
+                    - generic [ref=e631]:
+                      - heading "2/2 Agentic Browsing" [level=2] [ref=e632]:
+                        - generic [ref=e633]:
+                          - generic [ref=e634]: 2/2
+                          - generic [ref=e638]: Agentic Browsing
+                      - generic [ref=e640]:
+                        - text: These checks ensure high-quality,
+                        - link "browsable websites for AI agents" [ref=e641] [cursor=pointer]:
+                          - /url: https://goo.gle/lighthouse-agentic-web
+                        - text: and validate the correctness of WebMCP integrations. This category is still under development and subject to change.
+                    - group [ref=e643]:
+                      - generic "Passed audits (2) Show" [ref=e644] [cursor=pointer]:
+                        - generic [ref=e645]:
+                          - generic [ref=e646]: Passed audits (2)
+                          - generic [ref=e647]: Show
+                      - text: — —
+                    - group [ref=e649]:
+                      - generic "Not applicable (5) Show" [ref=e650] [cursor=pointer]:
+                        - generic [ref=e651]:
+                          - generic [ref=e652]: Not applicable (5)
+                          - generic [ref=e653]: Show
+      - text: — — — — — — — — —
+  - contentinfo [ref=e654]:
+    - generic [ref=e655]:
+      - generic [ref=e656]:
+        - generic [ref=e657]:
+          - generic [ref=e658]: More on PageSpeed Insights
+          - link "What's new" [ref=e660] [cursor=pointer]:
+            - /url: https://developers.google.com/speed/docs/insights/release_notes
+          - link "Documentation" [ref=e662] [cursor=pointer]:
+            - /url: https://developers.google.com/speed/docs/insights/v5/about
+          - link "Learn about Web Performance" [ref=e664] [cursor=pointer]:
+            - /url: https://developers.google.com/speed
+          - link "Ask questions on Stack Overflow" [ref=e666] [cursor=pointer]:
+            - /url: https://stackoverflow.com/questions/tagged/pagespeed-insights
+          - link "Mailing list" [ref=e668] [cursor=pointer]:
+            - /url: https://groups.google.com/g/pagespeed-insights-discuss
+        - generic [ref=e669]:
+          - generic [ref=e670]: Related Content
+          - link "Updates" [ref=e672] [cursor=pointer]:
+            - /url: https://developer.chrome.com/blog
+          - link "Web Fundamentals" [ref=e674] [cursor=pointer]:
+            - /url: https://developers.google.com/focus/web-development
+          - link "Case Studies" [ref=e676] [cursor=pointer]:
+            - /url: https://web.dev/case-studies
+          - link "Podcasts" [ref=e678] [cursor=pointer]:
+            - /url: https://web.dev/shows
+        - generic [ref=e679]:
+          - generic [ref=e680]: Connect
+          - link "Twitter" [ref=e682] [cursor=pointer]:
+            - /url: https://twitter.com/ChromiumDev
+          - link "Youtube" [ref=e684] [cursor=pointer]:
+            - /url: https://www.youtube.com/user/ChromeDevelopers
+      - generic [ref=e685]:
+        - link [ref=e686] [cursor=pointer]:
+          - /url: https://developers.google.com/
+          - img "Google Developers Logo" [ref=e687]
+        - link "Chrome" [ref=e688] [cursor=pointer]:
+          - /url: https://developer.chrome.com/
+        - link "Firebase" [ref=e689] [cursor=pointer]:
+          - /url: https://firebase.google.com/
+        - link "All products" [ref=e690] [cursor=pointer]:
+          - /url: https://developers.google.com/products/
+      - generic [ref=e691]:
+        - link "Terms and Privacy Policy" [ref=e693] [cursor=pointer]:
+          - /url: https://policies.google.com/
+        - generic [ref=e694]:
+          - text: For details, see the
+          - link "Google Developers Site Policies" [ref=e695] [cursor=pointer]:
+            - /url: https://developers.google.com/terms/site-policies
+          - text: .

@@ -11,12 +11,16 @@ cloudinary.config({
 const SCREENSHOTS_DIR = path.join(process.cwd(), "fixtures", "screenshots");
 const CSV_PATH = path.join(process.cwd(), "reports", "pagespeed-ui.csv");
 
+// Core Web Vitals taken from the "Discover what your real users are
+// experiencing" section (Chrome UX Report, latest 28-day period). The
+// Lighthouse "Diagnose performance issues" section is lab-only and is no
+// longer used for these metrics.
 const METRICS = [
   ["fcp", "First Contentful Paint"],
   ["lcp", "Largest Contentful Paint"],
-  ["tbt", "Total Blocking Time"],
+  ["inp", "Interaction to Next Paint"],
   ["cls", "Cumulative Layout Shift"],
-  ["speedIndex", "Speed Index"],
+  ["ttfb", "Time to First Byte"],
 ];
 
 const scoreColumns = (device) =>
@@ -103,54 +107,27 @@ async function waitForLighthouseData(page, timeoutMs = 240_000) {
 }
 
 async function scrapeScores(page) {
+  const emptyMetrics = {
+    fcp: "N/A",
+    lcp: "N/A",
+    inp: "N/A",
+    cls: "N/A",
+    ttfb: "N/A",
+  };
   const fallback = {
     performance: "N/A",
     accessibility: "N/A",
     bestPractices: "N/A",
     seo: "N/A",
-    metrics: {
-      fcp: "N/A",
-      lcp: "N/A",
-      tbt: "N/A",
-      cls: "N/A",
-      speedIndex: "N/A",
-    },
+    metrics: { ...emptyMetrics },
   };
 
   try {
     const scraped = await page.evaluate(() => {
       const w = window;
 
-      const AUDIT_IDS = {
-        fcp: "first-contentful-paint",
-        lcp: "largest-contentful-paint",
-        tbt: "total-blocking-time",
-        cls: "cumulative-layout-shift",
-        speedIndex: "speed-index",
-      };
-
-      const formatMetric = (audit) => {
-        if (!audit) return "N/A";
-        if (audit.displayValue != null && String(audit.displayValue).trim()) {
-          return String(audit.displayValue).trim();
-        }
-        const n = audit.numericValue;
-        if (n == null || Number.isNaN(n)) return "N/A";
-        switch (audit.numericUnit) {
-          case "millisecond":
-            return n >= 1000
-              ? `${(n / 1000).toFixed(1)} s`
-              : `${Math.round(n)} ms`;
-          case "second":
-            return `${n.toFixed(1)} s`;
-          case "unitless":
-            return n.toFixed(3);
-          default:
-            return String(n);
-        }
-      };
-
-      const extract = (data) => {
+      // Category scores still come from the Lighthouse (lab) result.
+      const extractScores = (data) => {
         if (!data?.categories) return null;
         const score = (key) =>
           Math.round((data.categories[key]?.score ?? 0) * 100).toString();
@@ -159,24 +136,81 @@ async function scrapeScores(page) {
           accessibility: score("accessibility"),
           bestPractices: score("best-practices"),
           seo: score("seo"),
-          metrics: Object.fromEntries(
-            Object.entries(AUDIT_IDS).map(([key, auditId]) => [
-              key,
-              formatMetric(data.audits?.[auditId]),
-            ]),
-          ),
         };
       };
 
+      // Metrics are read from the field-data section ("Discover what your real
+      // users are experiencing" → latest 28-day period), NOT the Lighthouse
+      // "Diagnose performance issues" lab section.
+      const FIELD_LABELS = {
+        fcp: "First Contentful Paint (FCP)",
+        lcp: "Largest Contentful Paint (LCP)",
+        inp: "Interaction to Next Paint (INP)",
+        cls: "Cumulative Layout Shift (CLS)",
+        ttfb: "Time to First Byte (TTFB)",
+      };
+
+      const readFieldPanel = (panel) => {
+        const leaves = Array.from(panel.querySelectorAll("*")).filter(
+          (el) => el.children.length === 0,
+        );
+
+        return Object.fromEntries(
+          Object.entries(FIELD_LABELS).map(([key, label]) => {
+            const labelEl = leaves.find(
+              (el) => el.textContent.trim() === label,
+            );
+            if (!labelEl) return [key, "N/A"];
+
+            // The label sits inside span > a; its card is the grandparent and
+            // the first non-label text leaf within the card is the value.
+            const card = labelEl.parentElement?.parentElement;
+            const valueEl = card
+              ? Array.from(card.querySelectorAll("*")).find(
+                  (el) =>
+                    el.children.length === 0 &&
+                    el.textContent.trim() &&
+                    el.textContent.trim() !== label,
+                )
+              : null;
+
+            return [key, valueEl?.textContent.trim() || "N/A"];
+          }),
+        );
+      };
+
+      const fieldMetrics = (device) => {
+        const panel = Array.from(
+          document.querySelectorAll('[role="tabpanel"]'),
+        ).find((p) =>
+          (p.getAttribute("aria-labelledby") || "")
+            .toLowerCase()
+            .includes(device),
+        );
+        return panel ? readFieldPanel(panel) : null;
+      };
+
       return {
-        mobile: extract(w.__LIGHTHOUSE_MOBILE_JSON__),
-        desktop: extract(w.__LIGHTHOUSE_DESKTOP_JSON__),
+        mobile: {
+          scores: extractScores(w.__LIGHTHOUSE_MOBILE_JSON__),
+          metrics: fieldMetrics("mobile"),
+        },
+        desktop: {
+          scores: extractScores(w.__LIGHTHOUSE_DESKTOP_JSON__),
+          metrics: fieldMetrics("desktop"),
+        },
       };
     });
 
+    const merge = (part) => ({
+      ...fallback,
+      ...(part?.scores ?? {}),
+      metrics: part?.metrics ?? { ...emptyMetrics },
+    });
+
     return {
-      mobile: scraped?.mobile ?? fallback,
-      desktop: scraped?.desktop ?? fallback,
+      mobile: merge(scraped?.mobile),
+      desktop: merge(scraped?.desktop),
     };
   } catch (e) {
     console.warn(`Could not scrape scores: ${e.message}`);
